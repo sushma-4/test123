@@ -1,0 +1,20 @@
+title = "Workload Configuration Template"
+
+
+[metadata]
+name = "stream"
+variants = ["omp", "cuda", "pvc"]
+src_location = "https://github.com/UoB-HPC/BabelStream.git"
+
+[environment]
+compiler = "nvcc"
+
+[build]
+commands = ["cmake -Bbuild -H. -DMODEL=cuda -DCMAKE_CUDA_COMPILER=nvcc -DCUDA_ARCH=sm_70", "cmake --build build"]
+
+[run]
+path2executable = "/source_code/build"
+commands = ["./cuda-stream"]
+partition = "a100-40G"
+time = "00:30:00"
+nodes = 1

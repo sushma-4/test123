@@ -1,0 +1,20 @@
+title = "Workload Configuration Template"
+
+
+[metadata]
+name = "iso3dfd"
+variants = ["omp", "cuda", "pvc"]
+src_location = "https://github.com/intel-sandbox/iso3dfd_pvc_debug.git"
+
+[environment]
+compiler = "pvc"
+
+[build]
+commands = ["cd iso3dfd_dpcpp", "mkdir build", "cd build", "cmake ..", "make -j"]
+
+[run]
+path2executable = "/source_code/iso3dfd_dpcpp/build"
+commands = ["hostname", "lscpu", "clinfo -l", "uptime", "SYCL_DEVICE_FILTER=GPU EnableImplicitScaling=1 src/iso3dfd.exe 512 512 512 64 16 16 500 gpu"]
+partition = "FM-QZ1J-ICX-PVC"
+time = "00:30:00"
+nodes = 1

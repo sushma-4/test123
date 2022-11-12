@@ -1,0 +1,20 @@
+title = "Workload Configuration Template"
+
+
+[metadata]
+name = "cloverleaf"
+variants = ["omp", "cuda", "pvc"]
+src_location = "https://github.com/intel-sandbox/CloverLeaf_OpenCL.git"
+
+[environment]
+compiler = "pvc"
+
+[build]
+commands = ["make COMPILER=INTEL MPI_COMPILER=mpiifort C_MPI_COMPILER=mpiicc CXX_MPI_COMPILER=mpiicpc OCL_VENDOR=INTEL"]
+
+[run]
+path2executable = "/source_code"
+commands = ["hostname", "lscpu", "which icpx", "clinfo -l", "sycl-ls", "uptime", 'env | egrep "Enable|ZE|SYCL|DirectSubmission|Override"', "mpirun -np 1 ./clover_leaf 2>&1 | tee clover_output.txt"]
+partition = "QZ1J-ICX-PVC"
+time = "00:30:00"
+nodes = 1
